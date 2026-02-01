@@ -1,0 +1,28 @@
+﻿@model List<HRPortal.Models.Attendance>
+
+<h2>Attendance</h2>
+
+<a href="/Attendance/PunchIn?employeeId=@ViewBag.EmployeeId"
+   class="btn btn-success">Punch In</a>
+
+<a href="/Attendance/PunchOut?employeeId=@ViewBag.EmployeeId"
+   class="btn btn-danger">Punch Out</a>
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>Date</th>
+        <th>In Time</th>
+        <th>Out Time</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Date.ToShortDateString()</td>
+            <td>@a.InTime</td>
+            <td>@a.OutTime</td>
+            <td>@a.Status</td>
+        </tr>
+    }
+</table>

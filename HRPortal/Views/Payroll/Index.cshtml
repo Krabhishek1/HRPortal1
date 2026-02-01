@@ -1,0 +1,22 @@
+﻿@model List<HRPortal.Models.Payroll>
+
+<h2>Payroll List</h2>
+
+<a href="/Payroll/Create" class="btn btn-success">Generate Payroll</a>
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>EmployeeId</th>
+        <th>Month</th>
+        <th>Net Salary</th>
+    </tr>
+
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.EmployeeId</td>
+            <td>@p.Month</td>
+            <td>@p.NetSalary</td>
+        </tr>
+    }
+</table>

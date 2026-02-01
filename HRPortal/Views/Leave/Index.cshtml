@@ -1,0 +1,25 @@
+﻿@model List<HRPortal.Models.Leave>
+
+<h2>My Leaves</h2>
+
+<a href="/Leave/Apply?employeeId=@ViewBag.EmployeeId"
+   class="btn btn-success">Apply Leave</a>
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td>@l.LeaveType</td>
+            <td>@l.Fromdate.ToShortDateString()</td>
+            <td>@l.Todate.ToShortDateString()</td>
+            <td>@l.Status</td>
+        </tr>
+    }
+</table>

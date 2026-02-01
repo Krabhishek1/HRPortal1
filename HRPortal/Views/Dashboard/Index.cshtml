@@ -1,0 +1,131 @@
+﻿<h2>HR Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3">
+            <h4>Total Employees</h4>
+            <h2>@ViewBag.TotalEmployees</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3">
+            <h4>Present Today</h4>
+            <h2>@ViewBag.PresentToday</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white p-3">
+            <h4>Absent Today</h4>
+            <h2>@ViewBag.AbsentToday</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark p-3">
+            <h4>Pending Leaves</h4>
+            <h2>@ViewBag.PendingLeaves</h2>
+        </div>
+    </div>
+
+</div>
+
+<br />
+<hr />
+<h4>Quick Actions</h4>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <a href="/Employee/Create" class="btn btn-success w-100 mb-2">
+            ➕ Add Employee
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/Payroll/Create" class="btn btn-primary w-100 mb-2">
+            💰 Add Payroll
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/Leave/Pending" class="btn btn-warning w-100 mb-2">
+            📝 Pending Leaves
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/Attendance/Index?employeeId=1" class="btn btn-info w-100 mb-2">
+            ⏰ Attendance
+        </a>
+    </div>
+
+</div>
+
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card bg-dark text-white p-3">
+            <h4>Total Payroll</h4>
+            <h2>₹ @ViewBag.TotalPayroll</h2>
+        </div>
+    </div>
+</div>
+<hr />
+<h4>Attendance Overview</h4>
+
+<div class="row">
+    <div class="col-md-5">
+        <canvas id="attendanceChart"></canvas>
+    </div>
+</div>
+
+<script>
+    const attendanceCtx = document.getElementById('attendanceChart');
+
+    new Chart(attendanceCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Present', 'Absent'],
+            datasets: [{
+                data: [
+    @ViewBag.PresentToday,
+    @ViewBag.AbsentToday
+                ],
+                backgroundColor: ['#28a745', '#dc3545']
+            }]
+        }
+    });
+</script>
+
+<hr />
+<h4>Leave Status</h4>
+
+<div class="row">
+    <div class="col-md-6">
+        <canvas id="leaveChart"></canvas>
+    </div>
+</div>
+
+<script>
+    const leaveCtx = document.getElementById('leaveChart');
+
+    new Chart(leaveCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Pending', 'Approved', 'Rejected'],
+            datasets: [{
+                label: 'Leaves',
+                data: [
+    @ViewBag.PendingLeaves,
+    @ViewBag.ApprovedLeaves,
+    @ViewBag.RejectedLeaves
+                ],
+                backgroundColor: ['#ffc107', '#28a745', '#dc3545']
+            }]
+        }
+    });
+</script>
+

@@ -1,0 +1,24 @@
+﻿@model List<HRPortal.Models.Payroll>
+
+<h2>My Salary</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Month</th>
+        <th>Basic</th>
+        <th>Allowance</th>
+        <th>Deduction</th>
+        <th>Net</th>
+    </tr>
+
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Month</td>
+            <td>@p.BasicSalary</td>
+            <td>@p.Allowance</td>
+            <td>@p.Deduction</td>
+            <td>@p.NetSalary</td>
+        </tr>
+    }
+</table>

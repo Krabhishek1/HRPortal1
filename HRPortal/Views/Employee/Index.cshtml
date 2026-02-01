@@ -1,0 +1,35 @@
+﻿@model List<HRPortal.Models.Employee>
+
+	<h2>Employees</h2>
+
+	<a href="/Employee/Create" class="btn btn-success">Add Employee</a>
+
+	<table class="table table-bordered mt-3">
+    <tr>
+        <th>Emp Code</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>DOJ</th>
+        <th>Salary</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td>@e.EmpCode</td>
+            <td>@e.Name</td>
+            <td>@e.Email</td>
+            <td>@e.DOJ.ToShortDateString()</td>
+            <td>@e.Salary</td>
+            <td>
+                <a href="/Employee/Edit/@e.EmployeeId" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/Employee/Delete/@e.EmployeeId"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure you want to delete?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+	</table>

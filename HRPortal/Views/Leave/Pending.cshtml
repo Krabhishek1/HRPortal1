@@ -1,0 +1,27 @@
+﻿@model List<HRPortal.Models.Leave>
+
+<h2>Pending Leaves</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>EmployeeId</th>
+        <th>Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td>@l.EmployeeId</td>
+            <td>@l.LeaveType</td>
+            <td>@l.Fromdate.ToShortDateString()</td>
+            <td>@l.Todate.ToShortDateString()</td>
+            <td>
+                <a href="/Leave/Approve/@l.LeaveId" class="btn btn-success btn-sm">Approve</a>
+                <a href="/Leave/Reject/@l.LeaveId" class="btn btn-danger btn-sm">Reject</a>
+            </td>
+        </tr>
+    }
+</table>

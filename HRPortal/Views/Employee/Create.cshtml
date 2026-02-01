@@ -1,0 +1,33 @@
+﻿@model HRPortal.Models.Employee
+
+<h2>Add Employee</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Employee Code</label>
+        <input asp-for="EmpCode" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Date of Joining</label>
+        <input asp-for="DOJ" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Salary</label>
+        <input asp-for="Salary" class="form-control" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
